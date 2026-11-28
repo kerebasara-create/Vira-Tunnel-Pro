@@ -646,6 +646,11 @@ export function App() {
             >
               <MenuIcon size={21} />
             </button>
+            <img
+              src="/app-icon-192.png"
+              alt="Vira Tunnel Pro"
+              className="h-7 w-7 shrink-0 rounded-lg object-cover"
+            />
             <span className="whitespace-nowrap text-[15px] font-bold tracking-tight text-white">
               Vira Tunnel Pro
             </span>
