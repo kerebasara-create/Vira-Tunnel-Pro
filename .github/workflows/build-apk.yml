@@ -70,18 +70,18 @@ jobs:
             }
             if (!xml.includes("ViraVpnService")) {
               const svc = `
-        <service
-            android:name=".ViraVpnService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse"
-            android:permission="android.permission.BIND_VPN_SERVICE">
-            <intent-filter>
-                <action android:name="android.net.VpnService" />
-            </intent-filter>
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="vpn_tunnel" />
-        </service>`;
+                <service
+                    android:name=".ViraVpnService"
+                    android:exported="false"
+                    android:foregroundServiceType="specialUse"
+                    android:permission="android.permission.BIND_VPN_SERVICE">
+                    <intent-filter>
+                        <action android:name="android.net.VpnService" />
+                    </intent-filter>
+                    <property
+                        android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                        android:value="vpn_tunnel" />
+                </service>`;
               xml = xml.replace("</application>", `${svc}\n    </application>`);
             }
             fs.writeFileSync(p, xml);
