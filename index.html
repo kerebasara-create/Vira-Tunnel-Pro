@@ -30,6 +30,45 @@
   </head>
   <body class="bg-[#121318] text-[#F1F2F6] antialiased selection:bg-[#9BA3F8]/30 selection:text-white">
     <div id="root"></div>
+    <div id="root"></div>
+    <script>
+      (function () {
+        function showErr(prefix, msg) {
+          var box = document.getElementById('vira-err-box');
+          if (!box) {
+            box = document.createElement('pre');
+            box.id = 'vira-err-box';
+            box.style.cssText =
+              'position:fixed;inset:0;z-index:999999;margin:0;padding:16px;background:#121318;color:#ff6b6b;font:12px/1.5 monospace;white-space:pre-wrap;overflow:auto;';
+            document.body.appendChild(box);
+          }
+          box.textContent += prefix + ' ' + msg + '\n';
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            var target = e.target;
+            if (target && target.tagName === 'SCRIPT' && target.src) {
+              showErr('[SCRIPT LOAD ERROR]', target.src);
+              return;
+            }
+            if (target === window) {
+              showErr(
+                '[JS ERROR]',
+                (e.message || 'Unknown error') +
+                  (e.filename ? ' @ ' + e.filename + ':' + e.lineno : '')
+              );
+            }
+          },
+          true
+        );
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          showErr('[PROMISE]', (r && (r.stack || r.message)) || String(r));
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
