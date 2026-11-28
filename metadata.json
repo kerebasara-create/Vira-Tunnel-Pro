@@ -1,0 +1,8 @@
+{
+  "name": "Vira Tunnel Pro",
+  "description": "Aplikasi tunnel multi-protokol ultra ringan dibawah 1 MB mendukung Xray, Trojan, VLESS, VMess, SSH, SlowDNS, UDP Custom, OVPN, dan Load Balancing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

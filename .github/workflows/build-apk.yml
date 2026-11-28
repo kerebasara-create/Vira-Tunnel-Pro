@@ -1,0 +1,67 @@
+name: Build Vira Tunnel Pro APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build web assets (< 1 MB)
+        run: |
+          npm install
+          npm run build
+          rm -rf dist/assets/aistudio
+
+      - name: Setup Capacitor Android & Native VPN
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          mkdir -p android/app/src/main/java/com/viratunnel/pro
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          cp android-native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp android-native/MainActivity.java android/app/src/main/java/com/viratunnel/pro/MainActivity.java
+          cp android-native/ViraVpnPlugin.java android/app/src/main/java/com/viratunnel/pro/ViraVpnPlugin.java
+          cp android-native/ViraVpnService.java android/app/src/main/java/com/viratunnel/pro/ViraVpnService.java
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Vira-Tunnel-Pro.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vira-Tunnel-Pro-APK
+          path: Vira-Tunnel-Pro.apk
+
+      - name: Publish Direct Download Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-${{ github.run_number }}
+          name: Vira Tunnel Pro APK (Build #${{ github.run_number }})
+          files: Vira-Tunnel-Pro.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

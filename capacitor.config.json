@@ -1,0 +1,12 @@
+{
+  "appId": "com.viratunnel.pro",
+  "appName": "Vira Tunnel Pro",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#121318",
+    "allowMixedContent": false
+  }
+}
