@@ -26,11 +26,11 @@ cp android-native/MainActivity.java "$PKG_DIR/MainActivity.java"
 cp android-native/ViraVpnPlugin.java "$PKG_DIR/ViraVpnPlugin.java"
 cp android-native/ViraVpnService.java "$PKG_DIR/ViraVpnService.java"
 
-for dir in android/app/src/main/res/mipmap-*; do
+rm -rf android/app/src/main/res/mipmap-anydpi-v26
+for dir in android/app/src/main/res/mipmap-*dpi; do
   [ -d "$dir" ] || continue
   cp public/app-icon-192.png "$dir/ic_launcher.png" 2>/dev/null || true
   cp public/app-icon-192.png "$dir/ic_launcher_round.png" 2>/dev/null || true
-  cp public/app-icon-512.png "$dir/ic_launcher_foreground.png" 2>/dev/null || true
 done
 
 # 4. Safely patch generated AndroidManifest.xml with VPN permissions & service

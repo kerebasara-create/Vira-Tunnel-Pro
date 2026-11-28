@@ -225,7 +225,13 @@ public class ViraVpnService extends VpnService {
         tun2socksProcess = null;
         tunInterface = null;
         emitLog("INFO", "Native VpnService stopped");
-        stopForeground(STOP_FOREGROUND_REMOVE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE);
+        } else {
+            @SuppressWarnings("deprecation")
+            boolean remove = true;
+            stopForeground(remove);
+        }
         stopSelf();
     }
 
